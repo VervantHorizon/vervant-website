@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuotePath Starter — Ubelta</title>
+<meta name="description" content="Prepara una mejor solicitud con un formulario local, bilingüe y sin cuenta. QuotePath Starter de Ubelta.">
+<style>
+  :root{
+    --ink:#10212d; --muted:#5d6c76; --paper:#f5f7f6; --white:#fff;
+    --teal:#167c78; --mint:#d9f0e9; --line:#e1e8e5; --gold:#e5b66d;
+    --danger:#9b1c1c; --r:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+  .skip{position:absolute;left:12px;top:-80px;z-index:50;background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px}
+  .skip:focus{top:12px}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+  header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(245,247,246,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:1.2rem;text-decoration:none}
+  .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;font-weight:900}
+  nav{display:flex;align-items:center;gap:22px;font-size:.92rem;color:#46565f}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--teal)}
+  .lang{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font:inherit;font-size:.9rem}
+  .lang:hover{border-color:var(--teal);color:var(--teal)}
+
+  .hero{padding:74px 0 56px;background:radial-gradient(ellipse at 82% 12%,#dff1eb 0,transparent 40%),linear-gradient(#fbfcfb,var(--paper))}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  .eyebrow{color:var(--teal);font-size:.74rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px}
+  h1{font-size:clamp(2.7rem,5.6vw,4.9rem);line-height:.99;letter-spacing:-.06em;margin:18px 0 0;font-weight:850}
+  .lede{max-width:620px;color:var(--muted);font-size:1.12rem;margin:22px 0 0}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+  .btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 20px;border-radius:999px;font-weight:750;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font:inherit;font-size:.95rem}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{opacity:.88}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .micro{color:var(--muted);font-size:.86rem;margin:0}
+
+  .mock{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 90px #10212d14;padding:22px}
+  .mock-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .tag{background:var(--mint);color:#0d4f4b;border-radius:999px;padding:5px 9px}
+  .mock h3{font-size:1.25rem;letter-spacing:-.03em;margin:18px 0 6px}
+  .mock p{color:var(--muted);font-size:.94rem;margin:0}
+  .mock-line{height:11px;border-radius:999px;background:#eef2f0;margin:12px 0}
+  .mock-line.short{width:62%}
+  .mock-line.teal{background:var(--mint)}
+  .mock-row{display:flex;gap:10px;margin-top:18px}
+  .pill{background:#f4f7f6;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:.8rem;font-weight:700;color:#3b4a52}
+  .pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0 0;font-weight:850}
+  .section-head{max-width:720px}
+  .section-head p{color:var(--muted);margin:14px 0 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .step{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
+  .step b{display:block;color:var(--teal);font-size:.8rem;letter-spacing:.12em}
+  .step h3{font-size:1.15rem;margin:10px 0 6px;letter-spacing:-.02em}
+  .step p{margin:0;color:var(--muted);font-size:.94rem}
+
+  .form-section{background:#edf2ef}
+  .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;margin-top:34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 20px 60px #10212d0d}
+  .card h3{font-size:1.3rem;letter-spacing:-.03em;margin:0 0 6px}
+  .card .hint{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:.82rem;font-weight:800;margin:0 0 6px;color:#33424a}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d5dbd9;border-radius:13px;font:inherit;font-size:.94rem;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:92px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  input.invalid,select.invalid,textarea.invalid{border-color:var(--danger);background:#fff6f6}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:600;margin:12px 0 0;color:#3b4a52}
+  .check input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+  .errors{background:#fff1f1;border:1px solid #e7b4b4;color:var(--danger);border-radius:14px;padding:12px 14px;font-size:.9rem;margin:14px 0 0}
+  .errors p{margin:0 0 4px}
+  .errors p:last-child{margin:0}
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .form-actions .btn{padding:12px 22px}
+  .hint-small{color:var(--muted);font-size:.8rem;margin:10px 0 0}
+
+  .summary-card{position:sticky;top:94px;background:var(--ink);color:#fff;border-radius:var(--r);padding:24px;box-shadow:0 24px 70px #10212d22}
+  .summary-card h3{margin:0;font-size:1.2rem;letter-spacing:-.03em}
+  .summary-card .sub{color:#b9c6cc;font-size:.88rem;margin:4px 0 0}
+  .summary-body{margin:18px 0 0;display:grid;gap:10px}
+  .srow{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:.88rem;border-bottom:1px solid #ffffff1a;padding-bottom:8px}
+  .srow:last-child{border-bottom:0}
+  .srow span{color:#a9b7bd}
+  .srow strong{font-weight:650;word-break:break-word}
+  .empty{color:#b9c6cc;font-size:.92rem;margin:18px 0 0}
+  .export{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .export .btn{background:#fff;color:var(--ink);border:0;font-size:.84rem;padding:10px 14px}
+  .export .btn.primary{background:var(--gold);color:#241a06}
+  .export .btn:hover{opacity:.9}
+
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+  .feature{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+  .feature .n{font-size:.76rem;font-weight:900;color:var(--teal);letter-spacing:.12em}
+  .feature h3{font-size:1rem;margin:10px 0 6px;letter-spacing:-.02em}
+  .feature p{margin:0;color:var(--muted);font-size:.9rem}
+
+  .limits{background:#fff;border-top:1px solid var(--line)}
+  .limits-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+  .limits ul{margin:0;padding-left:20px;color:var(--muted)}
+  .limits li{margin:8px 0}
+
+  .faq details{border-top:1px solid var(--line);padding:18px 0}
+  .faq details:first-child{border-top:0}
+  .faq summary{cursor:pointer;font-weight:800;font-size:1.02rem;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";float:right;color:var(--teal);font-weight:900}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted);margin:10px 0 0}
+
+  footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .fine{font-size:.78rem;color:#7b888e;margin:10px 0 0;max-width:70ch}
+
+  @media(max-width:960px){
+    .hero-grid,.layout,.limits-grid{grid-template-columns:1fr}
+    .summary-card{position:static}
+    .features{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    nav a{display:none}
+    .form-grid{grid-template-columns:1fr}
+    .features{grid-template-columns:1fr}
+    .hero{padding:48px 0 40px}
+    .card{padding:20px}
+    .srow{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Ir al formulario</a>
+
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">U</span> Ubelta</a>
+    <nav>
+      <a href="#how" data-es="Cómo funciona" data-en="How it works">Cómo funciona</a>
+      <a href="#form" data-es="Formulario" data-en="Form">Formulario</a>
+      <a href="#limits" data-es="Límites" data-en="Limits">Límites</a>
+      <button class="lang" id="lang" type="button" aria-label="Cambiar idioma">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i class="dot"></i><span data-es="QuotePath Starter" data-en="QuotePath Starter">QuotePath Starter</span></span>
+        <h1>Prepara una mejor solicitud.</h1>
+        <p class="lede" data-es="Un formulario local que guía a tu cliente para darte los datos que necesitas, con resumen en vivo y envío listo para correo o WhatsApp. Sin cuentas, sin backend y sin datos que salgan de su navegador." data-en="A local form that guides your customer to give you the details you need, with a live summary and a ready-to-send email or WhatsApp handoff. No accounts, no backend, and no data leaves their browser.">Un formulario local que guía a tu cliente para darte los datos que necesitas, con resumen en vivo y envío listo para correo o WhatsApp. Sin cuentas, sin backend y sin datos que salgan de su navegador.</p>
+        <div class="actions">
+          <a class="btn primary" href="#form" data-es="Probar el formulario" data-en="Try the form">Probar el formulario</a>
+          <a class="btn ghost" href="#what" data-es="Ver qué incluye" data-en="See what's included">Ver qué incluye</a>
+        </div>
+        <p class="micro" data-es="Archivo HTML único · Español e inglés · Funciona sin conexión una vez cargado" data-en="Single HTML file · Spanish and English · Works offline once loaded">Archivo HTML único · Español e inglés · Funciona sin conexión una vez cargado</p>
+      </div>
+
+      <aside class="mock" aria-label="Vista previa del resumen">
+        <div class="mock-top"><span>UBELTA / QUOTEPATH</span><span class="tag">PREVIEW</span></div>
+        <h3>Resumen listo para revisar</h3>
+        <p>Los datos se consolidan en el momento y puedes enviarlos por el canal que prefieras.</p>
+        <div class="mock-line"></div>
+        <div class="mock-line short"></div>
+        <div class="mock-line teal"></div>
+        <div class="mock-row">
+          <span class="pill">ES / EN</span>
+          <span class="pill dark">SIN CUENTA</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i class="dot"></i><span data-es="Cómo funciona" data-en="How it works">Cómo funciona</span></span>
+        <h2>Menos papeleo, más claridad.</h2>
+        <p data-es="El cliente completa un formulario corto. Tú recibes un resumen ordenado y un mensaje listo para enviar. Tú mantienes el control de la decisión y del envío." data-en="The customer fills in a short form. You receive an ordered summary and a ready-to-send message. You keep control of the decision and the send.">El cliente completa un formulario corto. Tú recibes un resumen ordenado y un mensaje listo para enviar. Tú mantienes el control de la decisión y del envío.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><b>01</b><h3 data-es="El cliente responde" data-en="The customer answers">El cliente responde</h3><p data-es="Selecciona un perfil, describe el alcance y completa los datos mínimos. El formulario valida en el momento." data-en="Pick a profile, describe the scope and complete the minimum details. The form validates as they go.">Selecciona un perfil, describe el alcance y completa los datos mínimos. El formulario valida en el momento.</p></article>
+        <article class="step"><b>02</b><h3 data-es="Revisa el resumen" data-en="Review the summary">Revisa el resumen</h3><p data-es="La columna derecha muestra un resumen ordenado. Corrige lo que falte antes de enviar." data-en="The right column shows an ordered summary. Fix anything missing before sending.">La columna derecha muestra un resumen ordenado. Corrige lo que falte antes de enviar.</p></article>
+        <article class="step"><b>03</b><h3 data-es="Envía tu canal" data-en="Send your channel">Envía tu canal</h3><p data-es="Usa el correo o WhatsApp que configures, o descarga un TXT para tu sistema." data-en="Use the email or WhatsApp you configure, or download a TXT for your system.">Usa el correo o WhatsApp que configures, o descarga un TXT para tu sistema.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="form-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i class="dot"></i><span data-es="Probalo ahora" data-en="Try it now">Probalo ahora</span></span>
+        <h2>Una solicitud más clara en dos minutos.</h2>
+        <p data-es="Esta demostración usa datos ficticios. Configure su correo o WhatsApp en Ajustes para ver el envío; no se envía nada desde esta página." data-en="This demo uses fictional data. Set your email or WhatsApp in Settings to see the handoff; nothing is sent from this page.">Esta demostración usa datos ficticios. Configure su correo o WhatsApp en Ajustes para ver el envío; no se envía nada desde esta página.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card" id="quote-form" novalidate>
+          <h3>Datos de la solicitud</h3>
+          <p class="hint" data-es="Los campos marcados con * son obligatorios." data-en="Fields marked with * are required.">Datos de la solicitud · Los campos marcados con * son obligatorios.</p>
+
+          <div class="form-grid">
+            <div>
+              <label for="f-name" data-es="Tu nombre *" data-en="Your name *">Tu nombre *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="f-business" data-es="Negocio / empresa *" data-en="Business / company *">Negocio / empresa *</label>
+              <input id="f-business" name="business" type="text" autocomplete="organization" required>
+            </div>
+            <div>
+              <label for="f-email" data-es="Correo *" data-en="Email *">Correo *</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div>
+              <label for="f-phone" data-es="Teléfono / WhatsApp" data-en="Phone / WhatsApp">Teléfono / WhatsApp</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div>
+              <label for="f-location" data-es="Ciudad / país" data-en="City / country">Ciudad / país</label>
+              <input id="f-location" name="location" type="text" autocomplete="address-level2">
+            </div>
+            <div>
+              <label for="f-profile" data-es="Perfil de trabajo *" data-en="Work profile *">Perfil de trabajo *</label>
+              <select id="f-profile" name="profile" required></select>
+            </div>
+            <div class="full">
+              <label for="f-scope" data-es="Alcance del trabajo *" data-en="Scope of work *">Alcance del trabajo *</label>
+              <textarea id="f-scope" name="scope" required placeholder="Qué necesitas, para qué y en qué condiciones." data-es="Qué necesitas, para qué y en qué condiciones." data-en="What you need, what it is for and under what conditions."></textarea>
+            </div>
+            <div class="full">
+              <label for="f-details" data-es="Detalles, medidas o referencias" data-en="Details, measurements or references">Detalles, medidas o referencias</label>
+              <textarea id="f-details" name="details" placeholder="Opcional: especificaciones, plano, cantidades o contexto." data-es="Opcional: especificaciones, plano, cantidades o contexto." data-en="Optional: specifications, drawings, quantities or context."></textarea>
+            </div>
+            <div>
+              <label for="f-date" data-es="Fecha deseada" data-en="Desired date">Fecha deseada</label>
+              <input id="f-date" name="date" type="date">
+            </div>
+            <div>
+              <label for="f-budget" data-es="Presupuesto" data-en="Budget">Presupuesto</label>
+              <select id="f-budget" name="budget">
+                <option value="defined" data-es="Tengo un rango definido" data-en="I have a defined range">Tengo un rango definido</option>
+                <option value="approx" data-es="Estoy evaluando" data-en="I'm evaluating">Estoy evaluando</option>
+                <option value="undecided" data-es="Aún no sé" data-en="Not sure yet">Aún no sé</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-specs" data-es="Especificaciones" data-en="Specifications">Especificaciones</label>
+              <select id="f-specs" name="specs">
+                <option value="yes" data-es="Tengo dibujos o detalles" data-en="I have drawings or details">Tengo dibujos o detalles</option>
+                <option value="partial" data-es="Tengo medidas generales" data-en="I have general measurements">Tengo medidas generales</option>
+                <option value="no" data-es="Necesito orientación" data-en="I need guidance">Necesito orientación</option>
+              </select>
+            </div>
+            <div class="full">
+              <label class="check" for="f-consent">
+                <input id="f-consent" name="consent" type="checkbox" required>
+                <span data-es="Acepto ser contactado para esta solicitud." data-en="I agree to be contacted about this request.">Acepto ser contactado para esta solicitud. *</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="errors" id="errors" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit" data-es="Ver resumen" data-en="Show summary">Ver resumen</button>
+            <button class="btn ghost" type="button" id="clear" data-es="Limpiar" data-en="Clear">Limpiar</button>
+          </div>
+          <p class="hint-small" data-es="Los datos se procesan en este navegador. No se envían a ningún servidor." data-en="Data is processed in this browser. Nothing is sent to a server.">Los datos se procesan en este navegador. No se envían a ningún servidor.</p>
+        </form>
+
+        <aside class="summary-card" aria-live="polite">
+          <h3 data-es="Resumen" data-en="Summary">Resumen</h3>
+          <p class="sub" data-es="Se actualiza al presionar “Ver resumen”." data-en="Updates when you press “Show summary”.">Se actualiza al presionar “Ver resumen”.</p>
+          <div class="empty" id="summaryEmpty" data-es="Todavía no hay una solicitud. Completa el formulario y presiona “Ver resumen”." data-en="No request yet. Fill in the form and press “Show summary”.">Todavía no hay una solicitud. Completa el formulario y presiona “Ver resumen”.</div>
+          <div id="summaryBox" hidden>
+            <div class="summary-body" id="summaryBody"></div>
+            <div class="export">
+              <button class="btn primary" type="button" id="btn-copy" data-es="Copiar resumen" data-en="Copy summary">Copiar resumen</button>
+              <button class="btn" type="button" id="btn-mail" data-es="Enviar por correo" data-en="Send by email">Enviar por correo</button>
+              <button class="btn" type="button" id="btn-wa" data-es="Enviar por WhatsApp" data-en="Send by WhatsApp">Enviar por WhatsApp</button>
+              <button class="btn" type="button" id="btn-txt" data-es="Descargar TXT" data-en="Download TXT">Descargar TXT</button>
+            </div>
+            <p class="hint-small" id="exportNote" style="color:#b9c6cc" data-es="Configura tu correo o WhatsApp en Ajustes para usar esos botones." data-en="Set your email or WhatsApp in Settings to use those buttons.">Configura tu correo o WhatsApp en Ajustes para usar esos botones.</p>
+          </div>
+        </aside>
+      </div>
+
+      <details class="card" id="settings" style="margin-top:22px">
+        <summary style="cursor:pointer;font-weight:850;font-size:1.1rem;list-style:none" data-es="Ajustes del negocio" data-en="Business settings">Ajustes del negocio</summary>
+        <p class="hint" data-es="Estos valores se guardan en este navegador. No se suben a ningún servidor." data-en="These values are saved in this browser. They are not uploaded to any server.">Estos valores se guardan en este navegador. No se suben a ningún servidor.</p>
+        <div class="form-grid">
+          <div>
+            <label for="set-email" data-es="Correo de destino" data-en="Destination email">Correo de destino</label>
+            <input id="set-email" type="email" placeholder="ventas@tudominio.com">
+          </div>
+          <div>
+            <label for="set-wa" data-es="WhatsApp (con país)" data-en="WhatsApp (with country)">WhatsApp (con país)</label>
+            <input id="set-wa" type="tel" placeholder="+50300000000">
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <label data-es="Nombres de los perfiles (editable)" data-en="Profile names (editable)">Nombres de los perfiles (editable)</label>
+          <div id="profileEditor" class="form-grid" style="margin-top:8px"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="button" id="saveSettings" data-es="Guardar ajustes" data-en="Save settings">Guardar ajustes</button>
+          <button class="btn ghost" type="button" id="resetSettings" data-es="Restablecer" data-en="Reset">Restablecer</button>
+        </div>
+        <p class="hint-small" id="settingsNote" data-es="Cambios guardados en este navegador." data-en="Changes saved in this browser.">Cambios guardados en este navegador.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i class="dot"></i><span data-es="Qué incluye" data-en="What's included">Qué incluye</span></span>
+        <h2>Poco. Pero útil.</h2>
+        <p data-es="Todo lo necesario para una primera solicitud clara, sin funciones que no vas a usar." data-en="Everything needed for a clear first enquiry, with no features you won't use.">Todo lo necesario para una primera solicitud clara, sin funciones que no vas a usar.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><span class="n">01</span><h3 data-es="7 perfiles" data-en="7 profiles">7 perfiles</h3><p data-es="Construcción, manufactura, remodelación, suministros, equipamiento, servicios y proyecto especial. Editables." data-en="Construction, manufacturing, remodeling, supplies, equipment, services and special project. Editable.">Construcción, manufactura, remodelación, suministros, equipamiento, servicios y proyecto especial. Editables.</p></article>
+        <article class="feature"><span class="n">02</span><h3 data-es="Resumen en vivo" data-en="Live summary">Resumen en vivo</h3><p data-es="Los datos se ordenan y se muestran antes de enviar, para evitar errores y preguntas repetidas." data-en="Data is organized and shown before sending, to avoid mistakes and repeated questions.">Los datos se ordenan y se muestran antes de enviar, para evitar errores y preguntas repetidas.</p></article>
+        <article class="feature"><span class="n">03</span><h3 data-es="Tres canales" data-en="Three channels">Tres canales</h3><p data-es="Correo, WhatsApp y TXT. Tú eliges cómo llega la solicitud a tu bandeja o sistema." data-en="Email, WhatsApp and TXT. You choose how the request reaches your inbox or system.">Correo, WhatsApp y TXT. Tú eliges cómo llega la solicitud a tu bandeja o sistema.</p></article>
+        <article class="feature"><span class="n">04</span><h3 data-es="Sin cuenta" data-en="No account">Sin cuenta</h3><p data-es="Un archivo HTML. Funciona localmente y no guarda consultas en un servidor." data-en="A single HTML file. Runs locally and does not store enquiries on a server.">Un archivo HTML. Funciona localmente y no guarda consultas en un servidor.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" class="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i class="dot"></i><span data-es="Transparencia" data-en="Transparency">Transparencia</span></span>
+        <h2>Sabes qué recibes y qué no.</h2>
+      </div>
+      <div class="limits-grid">
+        <div>
+          <p data-es="QuotePath es una plantilla local para organizar una primera solicitud. No es un CRM, no analiza negocio y no reemplaza tu criterio comercial." data-en="QuotePath is a local template for organizing a first enquiry. It is not a CRM, does not analyze business and does not replace your commercial judgment.">QuotePath es una plantilla local para organizar una primera solicitud. No es un CRM, no analiza negocio y no reemplaza tu criterio comercial.</p>
+          <ul>
+            <li><span data-es="No hay base de datos ni cuenta." data-en="No database or account.">No hay base de datos ni cuenta.</span></li>
+            <li><span data-es="No envía correos ni mensajes automáticamente." data-en="It does not send emails or messages automatically.">No envía correos ni mensajes automáticamente.</span></li>
+            <li><span data-es="No se conecta a portales ni pasarelas de pago." data-en="It does not connect to portals or payment gateways.">No se conecta a portales ni pasarelas de pago.</span></li>
+            <li><span data-es="No incluye contabilidad, asesoría fiscal/legal ni hosting." data-en="No accounting, tax/legal advice or hosting included.">No incluye contabilidad, asesoría fiscal/legal ni hosting.</span></li>
+          </ul>
+        </div>
+        <div>
+          <p data-es="Los datos se procesan en el navegador de quien usa el formulario. Si configuras correo o WhatsApp, el resumen se envía desde ese dispositivo a la dirección que tú indiques. Revisa los datos antes de enviar." data-en="Data is processed in the browser of the person using the form. If you configure email or WhatsApp, the summary is sent from that device to the address you specify. Review the data before sending.">Los datos se procesan en el navegador de quien usa el formulario. Si configuras correo o WhatsApp, el resumen se envía desde ese dispositivo a la dirección que tú indiques. Revisa los datos antes de enviar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i class="dot"></i><span data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</span></span>
+        <h2>Antes de empezar.</h2>
+      </div>
+      <div class="faq">
+        <details><summary data-es="¿Necesito internet o cuenta?" data-en="Do I need internet or an account?">¿Necesito internet o cuenta?</summary><p data-es="Solo necesitas un navegador. La página se carga; después funciona sin conexión. No hay cuenta ni inicio de sesión." data-en="You only need a browser. The page loads; after that it works offline. There is no account or login.">Solo necesitas un navegador. La página se carga; después funciona sin conexión. No hay cuenta ni inicio de sesión.</p></details>
+        <details><summary data-es="¿Qué pasa con los datos del cliente?" data-en="What happens to the customer's data?">¿Qué pasa con los datos del cliente?</summary><p data-es="Se procesan en el navegador. No se envían a un servidor. Si usas los botones de envío, el resumen sale del dispositivo de quien lo genera a la dirección que configures." data-en="They are processed in the browser. They are not sent to a server. If you use the send buttons, the summary leaves the generating device to the address you configure.">Se procesan en el navegador. No se envían a un servidor. Si usas los botones de envío, el resumen sale del dispositivo de quien lo genera a la dirección que configures.</p></details>
+        <details><summary data-es="¿Puedo editar los perfiles?" data-en="Can I edit the profiles?">¿Puedo editar los perfiles?</summary><p data-es="Sí, en Ajustes. Los cambios se guardan en ese navegador y no se envían a ningún sitio." data-en="Yes, in Settings. Changes are saved in that browser and are not sent anywhere.">Sí, en Ajustes. Los cambios se guardan en ese navegador y no se envían a ningún sitio.</p></details>
+        <details><summary data-es="¿Este producto sustituye un ERP?" data-en="Does this replace an ERP?">¿Este producto sustituye un ERP?</summary><p data-es="No. Es una herramienta para la primera solicitud. Para gestión completa de clientes, inventario o facturación, necesitas un sistema específico." data-en="No. It is a tool for the first enquiry. For full customer, inventory or invoicing management, you need a specific system.">No. Es una herramienta para la primera solicitud. Para gestión completa de clientes, inventario o facturación, necesitas un sistema específico.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="font-size:1.05rem"><span class="mark" aria-hidden="true">U</span> Ubelta</div>
+      <p style="margin:8px 0 0" data-es="Herramientas prácticas. Flujos claros." data-en="Practical tools. Clear workflows.">Herramientas prácticas. Flujos claros.</p>
+    </div>
+    <div>
+      <div data-es="© 2026 Ubelta" data-en="© 2026 Ubelta">© 2026 Ubelta</div>
+      <p class="fine" data-es="Producto demo. No se reciben pagos ni datos en esta página. Revisa los términos y la privacidad antes de usarlo con clientes reales." data-en="Demo product. No payments or data are collected on this page. Review the terms and privacy before using it with real customers.">Producto demo. No se reciben pagos ni datos en esta página. Revisa los términos y la privacidad antes de usarlo con clientes reales.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var PROFILE_KEYS = ["construction","manufacturing","remodeling","supplies","equipment","technical","other"];
+  var DEFAULT_PROFILES = {
+    construction:  { es:"Construcción / obra", en:"Construction / project" },
+    manufacturing:{ es:"Manufactura / piezas", en:"Manufacturing / parts" },
+    remodeling:    { es:"Remodelación / diseño", en:"Remodeling / design" },
+    supplies:      { es:"Suministros / materiales", en:"Supplies / materials" },
+    equipment:     { es:"Equipamiento / maquinaria", en:"Equipment / machinery" },
+    technical:     { es:"Servicios técnicos", en:"Technical services" },
+    other:         { es:"Proyecto especial / otro", en:"Special project / other" }
+  };
+
+  var L = {
+    es: {
+      errName:"Escribe tu nombre.",
+      errBusiness:"Escribe el nombre de tu negocio.",
+      errEmail:"Escribe un correo válido.",
+      errScope:"Describe el alcance del trabajo.",
+      errConsent:"Debes aceptar ser contactado.",
+      errEmailSetting:"Escribe un correo válido para el destino.",
+      errWaSetting:"Escribe un número de WhatsApp con país.",
+      copied:"Resumen copiado.",
+      mailMissing:"Configura un correo de destino en Ajustes.",
+      waMissing:"Configura un WhatsApp de destino con país en Ajustes.",
+      settingsSaved:"Ajustes guardados en este navegador.",
+      settingsReset:"Ajustes restablecidos.",
+      sendMail:"Abriendo tu correo...",
+      sendWa:"Abriendo WhatsApp...",
+      profile:"Perfil",
+      name:"Nombre",
+      business:"Negocio",
+      email:"Correo",
+      phone:"Teléfono",
+      location:"Ciudad / país",
+      date:"Fecha deseada",
+      budget:"Presupuesto",
+      specs:"Especificaciones",
+      scope:"Alcance",
+      details:"Detalles",
+      summaryTitle:"Resumen de la solicitud",
+      mailSubject:"Nueva solicitud",
+      mailGreeting:"Hola:",
+      footerNote:"Generado con QuotePath Starter de Ubelta."
+    },
+    en: {
+      errName:"Enter your name.",
+      errBusiness:"Enter your business name.",
+      errEmail:"Enter a valid email.",
+      errScope:"Describe the scope of work.",
+      errConsent:"You must agree to be contacted.",
+      errEmailSetting:"Enter a valid destination email.",
+      errWaSetting:"Enter a WhatsApp number with country code.",
+      copied:"Summary copied.",
+      mailMissing:"Set a destination email in Settings.",
+      waMissing:"Set a destination WhatsApp number with country code in Settings.",
+      settingsSaved:"Settings saved in this browser.",
+      settingsReset:"Settings reset.",
+      sendMail:"Opening your email...",
+      sendWa:"Opening WhatsApp...",
+      profile:"Profile",
+      name:"Name",
+      business:"Business",
+      email:"Email",
+      phone:"Phone",
+      location:"City / country",
+      date:"Desired date",
+      budget:"Budget",
+      specs:"Specifications",
+      scope:"Scope",
+      details:"Details",
+      summaryTitle:"Request summary",
+      mailSubject:"New request",
+      mailGreeting:"Hello:",
+      footerNote:"Generated with Ubelta's QuotePath Starter."
+    }
+  };
+
+  var lang = "es";
+  try { lang = localStorage.getItem("ubelta_lang") || "es"; } catch(e) {}
+  if (lang !== "en") lang = "es";
+
+  var settings = {
+    email: "",
+    whatsapp: "",
+    profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES))
+  };
+  try {
+    var raw = localStorage.getItem("ubelta_settings");
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        settings.email = parsed.email || "";
+        settings.whatsapp = parsed.whatsapp || "";
+        if (parsed.profiles) {
+          PROFILE_KEYS.forEach(function(key){
+            if (parsed.profiles[key] && typeof parsed.profiles[key] === "object") {
+              settings.profiles[key] = {
+                es: parsed.profiles[key].es || DEFAULT_PROFILES[key].es,
+                en: parsed.profiles[key].en || DEFAULT_PROFILES[key].en
+              };
+            }
+          });
+        }
+      }
+    }
+  } catch(e) {}
+
+  var current = null;
+
+  var BUDGET = {
+    defined:   { es:"Tengo un rango definido", en:"I have a defined range" },
+    approx:    { es:"Estoy evaluando", en:"I'm evaluating" },
+    undecided: { es:"Aún no sé", en:"Not sure yet" }
+  };
+  var SPECS = {
+    yes:     { es:"Tengo dibujos o detalles", en:"I have drawings or details" },
+    partial: { es:"Tengo medidas generales", en:"I have general measurements" },
+    no:      { es:"Necesito orientación", en:"I need guidance" }
+  };
+
+  function t(key){
+    return (L[lang] && L[lang][key]) || L.es[key] || key;
+  }
+
+  function esc(value){
+    return String(value == null ? "" : value)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  function $(id){ return document.getElementById(id); }
+
+  function setLang(next){
+    lang = next === "en" ? "en" : "es";
+    try { localStorage.setItem("ubelta_lang", lang); } catch(e) {}
+    applyLang();
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-es][data-en]").forEach(function(el){
+      var value = el.getAttribute("data-" + lang);
+      if (value == null) return;
+      el.innerHTML = value.indexOf("\n") !== -1 ? value.replaceAll("\n", "<br>") : value;
+    });
+    document.querySelectorAll("[data-ph-es][data-ph-en]").forEach(function(el){
+      el.placeholder = el.getAttribute("data-ph-" + lang) || "";
+    });
+
+    var langBtn = $("lang");
+    if (langBtn) {
+      langBtn.textContent = lang === "es" ? "EN" : "ES";
+      langBtn.setAttribute("aria-label", lang === "es" ? "Cambiar a inglés" : "Switch to Spanish");
+    }
+    document.title = lang === "es"
+      ? "QuotePath Starter — Ubelta"
+      : "QuotePath Starter — Ubelta";
+
+    // Profile select: preserve selection
+    var sel = $("f-profile");
+    if (sel) {
+      var previous = sel.value;
+      sel.innerHTML = "";
+      PROFILE_KEYS.forEach(function(key){
+        var opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = settings.profiles[key] ? (settings.profiles[key][lang] || settings.profiles[key].es) : key;
+        sel.appendChild(opt);
+      });
+      if (previous) sel.value = previous;
+    }
+
+    renderProfileEditor();
+    renderSummary();
+    updateExportNote();
+  }
+
+  function renderProfileEditor(){
+    var box = $("profileEditor");
+    if (!box) return;
+    box.innerHTML = "";
+    PROFILE_KEYS.forEach(function(key, i){
+      var wrap = document.createElement("div");
+      wrap.style.gridColumn = "1 / -1";
+      var label = document.createElement("label");
+      label.textContent = (i + 1) + ". " + t("profile") + " — " + key;
+      var row = document.createElement("div");
+      row.style.display = "grid";
+      row.style.gridTemplateColumns = "1fr 1fr";
+      row.style.gap = "10px";
+
+      var es = document.createElement("input");
+      es.type = "text";
+      es.setAttribute("data-profile-es", key);
+      es.value = settings.profiles[key] ? settings.profiles[key].es : "";
+      es.setAttribute("aria-label", "Perfil " + (i + 1) + " en español");
+
+      var en = document.createElement("input");
+      en.type = "text";
+      en.setAttribute("data-profile-en", key);
+      en.value = settings.profiles[key] ? settings.profiles[key].en : "";
+      en.setAttribute("aria-label", "Profile " + (i + 1) + " in English");
+
+      row.appendChild(es);
+      row.appendChild(en);
+      wrap.appendChild(label);
+      wrap.appendChild(row);
+      box.appendChild(wrap);
+    });
+  }
+
+  function currentProfileName(key){
+    var p = settings.profiles[key];
+    return p ? (p[lang] || p.es || key) : key;
+  }
+
+  function collect(){
+    return {
+      name: $("f-name").value.trim(),
+      business: $("f-business").value.trim(),
+      email: $("f-email").value.trim(),
+      phone: $("f-phone").value.trim(),
+      location: $("f-location").value.trim(),
+      profile: $("f-profile").value,
+      scope: $("f-scope").value.trim(),
+      details: $("f-details").value.trim(),
+      date: $("f-date").value,
+      budget: $("f-budget").value,
+      specs: $("f-specs").value,
+      consent: $("f-consent").checked
+    };
+  }
+
+  function validate(d){
+    var errs = [];
+    if (!d.name) errs.push({ field:"f-name", msg:t("errName") });
+    if (!d.business) errs.push({ field:"f-business", msg:t("errBusiness") });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) errs.push({ field:"f-email", msg:t("errEmail") });
+    if (!d.scope) errs.push({ field:"f-scope", msg:t("errScope") });
+    if (!d.consent) errs.push({ field:"f-consent", msg:t("errConsent") });
+    return errs;
+  }
+
+  function showErrors(errs){
+    var box = $("errors");
+    box.innerHTML = errs.map(function(e){ return "<p>" + esc(e.msg) + "</p>"; }).join("");
+    box.hidden = false;
+    errs.forEach(function(e){
+      var el = $(e.field);
+      if (el) {
+        el.classList.add("invalid");
+        el.setAttribute("aria-invalid", "true");
+      }
+    });
+    var first = errs[0];
+    if (first) { var el = $(first.field); if (el) el.focus(); }
+  }
+
+  function clearErrors(){
+    var box = $("errors");
+    box.innerHTML = "";
+    box.hidden = true;
+    document.querySelectorAll(".invalid").forEach(function(el){
+      el.classList.remove("invalid");
+      el.removeAttribute("aria-invalid");
+    });
+  }
+
+  function buildBody(d){
+    var profile = currentProfileName(d.profile);
+    var lines = [
+      t("mailGreeting"),
+      "",
+      t("name") + ": " + d.name,
+      t("business") + ": " + d.business,
+      t("email") + ": " + d.email,
+      d.phone ? t("phone") + ": " + d.phone : null,
+      d.location ? t("location") + ": " + d.location : null,
+      t("profile") + ": " + profile,
+      t("scope") + ": " + d.scope,
+      d.details ? t("details") + ": " + d.details : null,
+      d.date ? t("date") + ": " + d.date : null,
+      t("budget") + ": " + (BUDGET[d.budget] ? (BUDGET[d.budget][lang] || BUDGET[d.budget].es) : d.budget),
+      t("specs") + ": " + (SPECS[d.specs] ? (SPECS[d.specs][lang] || SPECS[d.specs].es) : d.specs),
+      "",
+      t("footerNote")
+    ].filter(function(x){ return x != null; });
+    return lines.join("\n");
+  }
+
+  function renderSummary(){
+    var empty = $("summaryEmpty");
+    var box = $("summaryBox");
+    var body = $("summaryBody");
+    if (!current) {
+      if (empty) empty.hidden = false;
+      if (box) box.hidden = true;
+      return;
+    }
+    var profile = currentProfileName(current.profile);
+    var rows = [
+      [t("name"), current.name],
+      [t("business"), current.business],
+      [t("email"), current.email],
+      [t("phone"), current.phone || "—"],
+      [t("location"), current.location || "—"],
+      [t("profile"), profile],
+      [t("scope"), current.scope],
+      [t("details"), current.details || "—"],
+      [t("date"), current.date || "—"],
+      [t("budget"), BUDGET[current.budget] ? (BUDGET[current.budget][lang] || BUDGET[current.budget].es) : current.budget],
+      [t("specs"), SPECS[current.specs] ? (SPECS[current.specs][lang] || SPECS[current.specs].es) : current.specs]
+    ];
+    if (body) {
+      body.innerHTML = rows.map(function(r){
+        return '<div class="srow"><span>' + esc(r[0]) + "</span><strong>" + esc(r[1]) + "</strong></div>";
+      }).join("");
+    }
+    if (empty) empty.hidden = true;
+    if (box) box.hidden = false;
+    updateExportNote();
+  }
+
+  function updateExportNote(){
+    var note = $("exportNote");
+    if (!note) return;
+    var hasMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(settings.email);
+    var hasWa = settings.whatsapp.replace(/\s/g, "").length >= 8;
+    note.textContent = (hasMail || hasWa)
+      ? (lang === "es" ? "Listo para usar los botones de envío." : "Ready to use the send buttons.")
+      : (lang === "es" ? "Configura tu correo o WhatsApp en Ajustes para usar esos botones." : "Set your email or WhatsApp in Settings to use those buttons.");
+  }
+
+  function downloadTxt(text, filename){
+    var blob = new Blob([text], { type:"text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename || "solicitud.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function saveSettings(){
+    var email = $("set-email").value.trim();
+    var whatsapp = $("set-wa").value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      $("settingsNote").textContent = t("errEmailSetting");
+      return;
+    }
+    if (whatsapp && whatsapp.replace(/\D/g, "").length < 8) {
+      $("settingsNote").textContent = t("errWaSetting");
+      return;
+    }
+    settings.email = email;
+    settings.whatsapp = whatsapp;
+
+    PROFILE_KEYS.forEach(function(key){
+      var es = document.querySelector('[data-profile-es="' + key + '"]');
+      var en = document.querySelector('[data-profile-en="' + key + '"]');
+      if (settings.profiles[key] == null) settings.profiles[key] = { es:"", en:"" };
+      if (es) settings.profiles[key].es = es.value.trim() || settings.profiles[key].es;
+      if (en) settings.profiles[key].en = en.value.trim() || settings.profiles[key].en;
+    });
+
+    try { localStorage.setItem("ubelta_settings", JSON.stringify(settings)); } catch(e) {}
+    $("settingsNote").textContent = t("settingsSaved");
+    applyLang();
+  }
+
+  function resetSettings(){
+    settings.email = "";
+    settings.whatsapp = "";
+    settings.profiles = JSON.parse(JSON.stringify(DEFAULT_PROFILES));
+    try { localStorage.removeItem("ubelta_settings"); } catch(e) {}
+    $("set-email").value = "";
+    $("set-wa").value = "";
+    $("settingsNote").textContent = t("settingsReset");
+    applyLang();
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    // Static text and language
+    applyLang();
+
+    // Populate settings inputs
+    $("set-email").value = settings.email;
+    $("set-wa").value = settings.whatsapp;
+
+    // Language button
+    $("lang").addEventListener("click", function(){ setLang(lang === "es" ? "en" : "es"); });
+
+    // Clear invalid state while typing
+    document.querySelectorAll("input, select, textarea").forEach(function(el){
+      el.addEventListener("input", function(){
+        el.classList.remove("invalid");
+        el.removeAttribute("aria-invalid");
+        var box = $("errors");
+        if (box && !box.hidden) {
+          // Keep the box but remove the specific message is complex; clear on any edit.
+          box.hidden = true;
+          box.innerHTML = "";
+        }
+      });
+    });
+
+    // Submit
+    $("quote-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      clearErrors();
+      var d = collect();
+      var errs = validate(d);
+      if (errs.length) {
+        showErrors(errs);
+        return;
+      }
+      current = d;
+      renderSummary();
+      var box = $("summaryBox");
+      if (box) box.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+
+    // Clear
+    $("clear").addEventListener("click", function(){
+      $("quote-form").reset();
+      clearErrors();
+      current = null;
+      renderSummary();
+      $("f-profile").focus();
+    });
+
+    // Export
+    $("btn-copy").addEventListener("click", function(){
+      if (!current) return;
+      var text = buildBody(current);
+      function done(){ $("settingsNote").textContent = t("copied"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){
+          window.prompt(t("copied"), text);
+          done();
+        });
+      } else {
+        window.prompt(t("copied"), text);
+        done();
+      }
+    });
+
+    $("btn-mail").addEventListener("click", function(){
+      if (!current) return;
+      if (!settings.email) {
+        $("settingsNote").textContent = t("mailMissing");
+        $("settings").open = true;
+        $("set-email").focus();
+        return;
+      }
+      var subject = t("mailSubject") + " — " + current.business;
+      var body = buildBody(current);
+      window.location.href = "mailto:" + settings.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      $("settingsNote").textContent = t("sendMail");
+    });
+
+    $("btn-wa").addEventListener("click", function(){
+      if (!current) return;
+      if (!settings.whatsapp) {
+        $("settingsNote").textContent = t("waMissing");
+        $("settings").open = true;
+        $("set-wa").focus();
+        return;
+      }
+      var number = settings.whatsapp.replace(/\D/g, "");
+      var body = buildBody(current);
+      window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(body), "_blank", "noopener");
+      $("settingsNote").textContent = t("sendWa");
+    });
+
+    $("btn-txt").addEventListener("click", function(){
+      if (!current) return;
+      downloadTxt(buildBody(current), "solicitud.txt");
+      $("settingsNote").textContent = t("copied");
+    });
+
+    // Settings
+    $("saveSettings").addEventListener("click", saveSettings);
+    $("resetSettings").addEventListener("click", resetSettings);
+  });
+})();
+</script>
+</body>
+</html>

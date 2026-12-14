@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo — Ubelta</title>
+<meta name="description" content="Catálogo de Ubelta: QuotePath Starter y Supplier Follow-up Desk Kit.">
+<style>
+  :root{--ink:#10212d;--muted:#5d6c76;--paper:#f5f7f6;--white:#fff;--teal:#167c78;--mint:#d9f0e9;--line:#e1e8e5;--gold:#e5b66d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:inherit}
+  .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+  header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(245,247,246,.96)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:1.2rem;text-decoration:none}
+  .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;font-weight:900}
+  .tagline{color:var(--muted);font-size:.9rem}
+  header .btn{padding:9px 16px;font-size:.9rem}
+  .btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 20px;border-radius:999px;font-weight:750;text-decoration:none;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:.95rem}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn:hover{opacity:.9}
+  hero{padding:64px 0 40px}
+  h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.055em;margin:14px 0 0;font-weight:850}
+  .lede{color:var(--muted);max-width:680px;margin:18px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:40px 0 64px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+  .card .num{font-size:.74rem;font-weight:900;letter-spacing:.14em;color:var(--teal)}
+  .card h2{font-size:1.35rem;letter-spacing:-.03em;margin:12px 0 8px}
+  .card p{color:var(--muted);font-size:.94rem;margin:0 0 14px}
+  .card ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:.92rem}
+  .card li{margin:6px 0}
+  .price{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .price strong{font-size:1.35rem;letter-spacing:-.03em}
+  .price span{color:var(--muted);font-size:.86rem}
+  .note{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 64px;color:var(--muted)}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">U</span> Ubelta</a>
+    <span class="tagline">Catálogo de herramientas para cotizar y seguir compras</span>
+    <a class="btn" href="../">Volver al sitio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="num" style="color:var(--teal);font-weight:900;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase">Productos</span>
+    <h1>Herramientas simples para un proceso más claro.</h1>
+    <p class="lede">Dos herramientas complementarias para la primera consulta y el seguimiento de facturas. Úsalas por separado o combínalas en el paquete.</p>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <span class="num">01 / QUOTEPATH STARTER</span>
+      <h2>QuotePath Starter</h2>
+      <p>Un formulario HTML bilingüe que guía al cliente a preparar una primera solicitud con resumen en vivo y envío listo para correo o WhatsApp.</p>
+      <ul>
+        <li>7 perfiles editables de negocio</li>
+        <li>Resumen en vivo y validación de campos</li>
+        <li>Correo, WhatsApp y TXT</li>
+        <li>Sin cuenta ni backend</li>
+      </ul>
+      <div class="price"><strong>Demo gratis</strong><span>HTML local</span></div>
+      <a class="btn" href="QuotePath_Starter.html">Probar QuotePath</a>
+    </article>
+
+    <article class="card">
+      <span class="num">02 / SUPPLIER FOLLOW-UP DESK KIT</span>
+      <h2>Supplier Follow-up Desk Kit</h2>
+      <p>Un libro de Excel/LibreOffice para registrar compradores, requisitos, estados de factura y próximas acciones.</p>
+      <ul>
+        <li>Panel de indicadores</li>
+        <li>Registro de facturas con estados</li>
+        <li>Ficha de requisitos por comprador</li>
+        <li>Lista de comprobación de aceptación</li>
+      </ul>
+      <div class="price"><strong>En preparación</strong><span>Precio al publicar</span></div>
+      <a class="btn" href="../">Solicitar acceso</a>
+    </article>
+
+    <article class="card">
+      <span class="num">03 / FROM ENQUIRY TO PAYMENT</span>
+      <h2>Paquete combinado</h2>
+      <p>QuotePath y Desk Kit con un mapa bilingüe del flujo, desde la primera consulta hasta el seguimiento manual de facturas.</p>
+      <ul>
+        <li>Los dos productos</li>
+        <li>Guía inicial bilingüe</li>
+        <li>Mapa del proceso</li>
+        <li>Instrucciones con datos ficticios</li>
+      </ul>
+      <div class="price"><strong>99 USD lanzamiento</strong><span>149 USD después</span></div>
+      <a class="btn primary" href="../">Reservar paquete</a>
+    </article>
+  </section>
+
+  <p class="note">La compra automática y la entrega digital aún no están activas. Escribe a <a href="mailto:vervantorigin@proton.me?subject%3DUbelta%20catalogo">vervantorigin@proton.me</a> para reservar o solicitar información. Los precios pueden cambiar hasta el lanzamiento.</p>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ubelta — Herramientas prácticas. Flujos claros.</div>
+</footer>
+</body>
+</html>
